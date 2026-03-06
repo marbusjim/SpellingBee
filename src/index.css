@@ -218,3 +218,58 @@ code {
   margin: 0 auto .25rem;
   text-align: center;
 }
+
+/* Spelling input */
+.kid-spelling-input {
+  background: #ffffff;
+  color: #333;
+  border: 3px solid #ffffff;
+  border-radius: 16px;
+  padding: 0.6rem 1rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  width: 100%;
+  max-width: 220px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+  text-align: center;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+.kid-spelling-input:focus {
+  outline: none;
+  box-shadow: 0 10px 18px rgba(0,0,0,0.16), 0 0 0 4px rgba(255,255,255,0.6);
+}
+.kid-spelling-input.correct {
+  border-color: #66BB6A;
+  box-shadow: 0 0 0 4px rgba(102,187,106,0.4);
+}
+.kid-spelling-input.incorrect {
+  border-color: #EF5350;
+  box-shadow: 0 0 0 4px rgba(239,83,80,0.4);
+}
+
+.kid-button-check {
+  background: linear-gradient(135deg, #66BB6A, #388E3C);
+  color: #fff;
+  border: 3px solid #fff;
+  border-radius: 16px;
+  padding: 0.6rem 1rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  box-shadow: 0 8px 16px rgba(56,142,60,0.25);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+  display: inline-flex;
+  align-items: center;
+}
+.kid-button-check:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 10px 18px rgba(56,142,60,0.3);
+}
+.kid-button-check:active { transform: translateY(0) scale(0.98); }
+
+.feedback-correct,
+.feedback-incorrect {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #fff;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.2);
+}
