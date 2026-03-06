@@ -30,39 +30,14 @@ const SpellingBeeGame = () => {
   const [availableLists, setAvailableLists] = useState([]);
   const [selectedListFile, setSelectedListFile] = useState('words.csv');
   const [loadingList, setLoadingList] = useState(false);
+  const [userInput, setUserInput] = useState('');
+  const [inputFeedback, setInputFeedback] = useState(null); // 'correct' | 'incorrect' | null
 
   // Función para traducir palabra usando Google Translate API (gratuita) con traducciones más simples para niños
   const translateWord = async (word) => {
     // Ahora usamos el mapa cargado desde CSV. Fallback a la misma palabra si falta.
     return translationsMap[word] || word;
   };
-
-  // Parse CSV / SVC generically
-  const parseDelimited = (text) => {
-    const lines = text.trim().split(/\r?\n/);
-    if (!lines.length) return { words: [], map: {} };
-    const header = lines[0].toLowerCase().split(',');
-    const wordIdx = header.indexOf('word');
-    const transIdx = header.indexOf('translation');
-    if (wordIdx === -1 || transIdx === -1) {
-      console.error('Encabezados inválidos, se esperaba word,translation');
-      return { words: [], map: {} };
-    }
-    const map = {};
-    const words = [];
-    for (let i = 1; i < lines.length; i++) {
-      const line = lines[i];
-      if (!line.trim()) continue;
-      const parts = line.split(',');
-      const w = (parts[wordIdx] || '').trim();
-      const t = (parts[transIdx] || '').trim();
-      if (!w) continue;
-      words.push(w);
-      map[w] = t || w;
-    }
-    return { words, map };
-  };
-
 
 
   // Cargar lista desde archivo CSV usando papaparse
@@ -194,13 +169,22 @@ const SpellingBeeGame = () => {
       const randomIndex = Math.floor(Math.random() * words.length);
       const selectedWord = words[randomIndex];
       setCurrentWord(selectedWord);
-      
+      setUserInput('');
+      setInputFeedback(null);
+
       // Obtener traducción dinámica
       const translatedWord = await translateWord(selectedWord);
       setCurrentTraslateWord(translatedWord);
       
       await fetchWordImage(selectedWord);
     }
+  };
+
+  // Verificar deletreo del alumno
+  const checkSpelling = () => {
+    if (!currentWord || !userInput.trim()) return;
+    const correct = userInput.trim().toLowerCase() === currentWord.toLowerCase();
+    setInputFeedback(correct ? 'correct' : 'incorrect');
   };
 
   // Reproducir palabra completa
@@ -376,6 +360,34 @@ const SpellingBeeGame = () => {
                   </span>
                 ))}
               </div>
+
+              {/* Input de deletreo */}
+              <div className="flex justify-center mb-4 gap-2">
+                <input
+                  type="text"
+                  value={userInput}
+                  onChange={(e) => { setUserInput(e.target.value); setInputFeedback(null); }}
+                  onKeyDown={(e) => { if (e.key === 'Enter') checkSpelling(); }}
+                  placeholder="Escribe la palabra…"
+                  className={`kid-spelling-input${inputFeedback === 'correct' ? ' correct' : inputFeedback === 'incorrect' ? ' incorrect' : ''}`}
+                  aria-label="Escribe la palabra"
+                />
+                <Button
+                  onClick={checkSpelling}
+                  className="kid-button-check"
+                  disabled={!userInput.trim()}
+                  aria-label="Verificar deletreo"
+                  title="Verificar"
+                >
+                  ✓
+                </Button>
+              </div>
+              {inputFeedback === 'correct' && (
+                <p className="feedback-correct mb-2">¡Correcto! 🎉</p>
+              )}
+              {inputFeedback === 'incorrect' && (
+                <p className="feedback-incorrect mb-2">Inténtalo de nuevo ❌</p>
+              )}
 
               <div className="flex justify-center mb-6">
                 <p>

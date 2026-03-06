@@ -1,70 +1,98 @@
-# Getting Started with Create React App
+# 🐝 Spelling Bee Kids
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A fun spelling game for elementary school kids (Kindergarten through 4th Grade). Built with React + Vite and Tailwind CSS.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## ✅ Lo que tenemos / What we have
 
-### `npm start`
+### Funcionalidades implementadas
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- [x] **Listas de palabras por grado** — Kindergarten, 1st Grade, 2nd Grade, 3rd Grade, 4th Grade en archivos CSV
+- [x] **`manifest.json`** — descubrimiento dinámico de listas disponibles sin cambiar código
+- [x] **Selector de grado** — dropdown para elegir la lista de nivel (grade selector)
+- [x] **Selector de palabra específica** — dropdown para elegir una palabra concreta de la lista activa
+- [x] **Pronunciación con Web Speech API** — botón "Escuchar" habla la palabra completa en inglés (en-US)
+- [x] **Click letra por letra** — cada ficha de letra se puede clickear para escucharla individualmente
+- [x] **Traducción al español** — la traducción de cada palabra viene incluida en el CSV
+- [x] **Imágenes locales** — 136 imágenes en `src/images/` asociadas automáticamente a su palabra
+- [x] **Imagen placeholder** — si no hay imagen local, se genera un placeholder colorido con canvas
+- [x] **Contador de puntaje** — ícono de estrella con el score en la esquina superior derecha
+- [x] **Botón "Siguiente"** — avanza a una palabra nueva y descuenta la actual de la lista
+- [x] **Alerta al completar** — aviso cuando se terminan todas las palabras de la lista
+- [x] **Input de deletreo** — campo de texto para que el alumno escriba la respuesta y compruebe si es correcta
+- [x] **Retroalimentación visual** — el input muestra verde ✅ (correcto) o rojo ❌ (incorrecto) al verificar
+- [x] **Diseño amigable para niños** — Tailwind CSS con paleta de colores vibrante y fichas grandes
+- [x] **PWA manifest** — `public/manifest.json` con nombre e íconos de la app
+- [x] **Vite + React** — build rápido con Hot Module Replacement
+- [x] **GitHub Pages** — scripts `predeploy` y `deploy` en `package.json` + `base` en `vite.config.js`
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## 🚧 Lo que está pendiente / What's pending
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- [ ] **Modo desafío sin letras visibles** — opción para ocultar las fichas de letras durante la práctica
+- [ ] **Barra de progreso** — indicador "Palabra X de Y" para saber cuántas quedan
+- [ ] **Botón "Reiniciar"** — reiniciar la lista sin recargar la página
+- [ ] **Persistencia del puntaje** — guardar el score en `localStorage` entre sesiones
+- [ ] **Sonidos de retroalimentación** — efecto de sonido para respuesta correcta/incorrecta
+- [ ] **Más imágenes** — muchas palabras (especialmente 3rd y 4th Grade) aún no tienen imagen local
+- [ ] **Atajos de teclado** — `Space` para escuchar, `Enter` para siguiente
+- [ ] **Accesibilidad (a11y)** — anuncios ARIA para cambios de puntaje y feedback de accesibilidad
+- [ ] **Service Worker / PWA completa** — sin service worker, la app no funciona offline
+- [ ] **Compilación automática de Tailwind** — actualmente `output.css` se genera manualmente; debería hacerse durante `vite build`
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 💡 Sugerencias de mejora / Improvement suggestions
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1. **Modo práctica vs. modo examen** — en modo práctica se muestran las letras; en modo examen se ocultan y el alumno debe escribir la palabra desde cero después de escucharla
+2. **Progreso persistente por lista** — recordar con `localStorage` qué palabras ya se practicaron para continuar donde se dejó
+3. **Estadísticas de errores** — mostrar qué palabras se equivocaron más veces para re-practicarlas
+4. **Soporte de audio personalizado** — subir archivos MP3/OGG de pronunciación de maestros reales en lugar de síntesis de voz del navegador
+5. **Modo multijugador local** — turnos entre dos estudiantes con puntaje comparativo
+6. **Integración con Google Text-to-Speech** — pronunciación más natural que la Web Speech API nativa del browser
+7. **Importar CSV propio** — permitir al maestro subir una lista de palabras personalizada desde el navegador
+8. **Temas visuales (skins)** — diferentes temas de color para mantener la app visualmente fresca (Halloween, Navidad, etc.)
+9. **Internacionalización** — soporte de UI en español para alumnos bilingües
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## 🚀 Scripts disponibles
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+# Desarrollo local
+npm start
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+# Build de producción
+npm run build
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+# Preview del build
+npm run preview
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+# Publicar en GitHub Pages
+npm run deploy
+```
 
-## Learn More
+## 🗂 Estructura del proyecto
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```
+public/
+  files/
+    manifest.json         ← lista de CSVs disponibles
+    kindergarten.csv
+    1st_Grade.csv
+    2nd_Grade.csv
+    3rd_Grade.csv
+    4th_Grade.csv
+src/
+  images/                 ← imágenes locales de palabras (136 archivos)
+  components/ui/
+    button.jsx
+    card.jsx
+  App.jsx                 ← componente principal del juego
+  index.jsx
+  output.css              ← CSS compilado de Tailwind
+tailwind.config.js
+vite.config.js
+```
